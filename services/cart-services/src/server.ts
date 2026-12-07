@@ -7,7 +7,7 @@ import { startOrderEventsConsumer } from "./events/orderEvents.consumer";
 const PORT = process.env.PORT || 4003;
 
 async function start(): Promise<void> {
-  await pool.query("SELECT 1"); // fail fast if the database isn't reachable
+  await pool.query("SELECT 1"); 
   await startProductEventsConsumer();
    await startOrderEventsConsumer();
   app.listen(PORT, () => {
