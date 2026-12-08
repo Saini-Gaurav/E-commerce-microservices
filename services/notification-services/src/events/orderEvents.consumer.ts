@@ -26,9 +26,6 @@ export async function startOrderEventsConsumer(): Promise<void> {
 
       if (event.eventType !== "ORDER_STATUS_UPDATED" || !event.userId || !event.status) return;
 
-      // Only SHIPPED/DELIVERED get a push - PROCESSING/CANCELLED/
-      // REFUNDED are already covered by the payment-events consumer
-      // above, reacting to the actual payment outcome that caused them.
       const config = STATUS_MESSAGES[event.status];
       if (!config) return;
 

@@ -20,9 +20,6 @@ export async function startPaymentEventsConsumer(): Promise<void> {
       if (!message.value) return;
       const event = JSON.parse(message.value.toString()) as PaymentEvent;
 
-      // No userId, no push - defensive against any old message on this
-      // topic from before userId was added to the payload (the exact
-      // poison-pill lesson from earlier in this build).
       if (!event.userId) return;
 
       const shortId = event.orderId.slice(0, 8);
@@ -42,10 +39,6 @@ export async function startPaymentEventsConsumer(): Promise<void> {
           { orderId: event.orderId }
         );
       }
-      // PAYMENT_FAILED deliberately has no push here - the abandoned-
-      // order sweep and the retry-payment UI already handle that case
-      // visibly in the app; a push for a failed payment risks feeling
-      // alarming without a clear next action attached to it.
     },
   });
 
