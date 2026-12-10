@@ -1,11 +1,5 @@
 import { query } from "../config/db";
 
-/**
- * A token identifies a browser, not a person - if user A logs out and
- * user B logs in on the same browser, the same token arrives for B. The
- * CTE detaches it from any previous user in the same statement, otherwise
- * A's order notifications would keep popping up on B's screen.
- */
 export async function registerToken(userId: string, token: string): Promise<void> {
   await query(
     `WITH detached AS (
@@ -25,11 +19,6 @@ export async function findTokensByUserId(userId: string): Promise<string[]> {
   return result.rows.map((r) => r.token);
 }
 
-/**
- * Called after a send attempt reports the token is permanently dead -
- * keeps this table from silently accumulating tokens for devices that
- * will never receive anything again.
- */
 export async function removeToken(token: string): Promise<void> {
   await query("DELETE FROM device_tokens WHERE token = $1", [token]);
 }
