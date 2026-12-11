@@ -6,10 +6,8 @@ import { generalLimiter, publicFormLimiter } from "../middlewares/rateLimiter.mi
 
 const router = Router();
 
-// Public - no login needed, matches how a real newsletter form works. Uses the STRICTER limiter, since this triggers an outbound email with zero authentication in front of it.
 router.post("/subscribe", publicFormLimiter, newsletterController.subscribeHandler);
 
-// Admin-only - viewing the subscriber list is a real, sensitive action.
 router.get(
   "/subscribers",
   generalLimiter,
