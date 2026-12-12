@@ -8,7 +8,7 @@ export async function pushToUser(
   data?: Record<string, string>
 ): Promise<void> {
   const tokens = await findTokensByUserId(userId);
-  if (tokens.length === 0) return; // no device registered - not an error, just nothing to do
+  if (tokens.length === 0) return; 
 
   for (const token of tokens) {
     const result = await sendPushNotification(token, title, body, data);

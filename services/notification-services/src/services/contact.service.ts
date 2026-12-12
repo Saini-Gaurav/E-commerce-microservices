@@ -7,7 +7,6 @@ export async function submitContactMessage(input: {
   subject: string;
   message: string;
 }): Promise<void> {
-  // Save it FIRST, then email - if the email send fails for some reason (Gmail hiccup, quota), the actual message is still safely recorded and recoverable by checking the database, rather than being lost entirely because an email didn't go out.
   await createContactMessage(input);
   await sendContactNotification(input);
 }
