@@ -8,13 +8,6 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-/**
- * Confirms a newsletter signup back to the SUBSCRIBER - the person who
- * just filled out the form. Standard practice for any real newsletter:
- * confirms their email actually works, and gives them proof they
- * really did sign up (protects against someone maliciously entering a
- * stranger's email address to spam them with unwanted mail).
- */
 export async function sendNewsletterConfirmation(toEmail: string): Promise<void> {
   await transporter.sendMail({
     from: `"Herbsvedic" <${process.env.EMAIL_USER}>`,
@@ -30,7 +23,6 @@ export async function sendNewsletterConfirmation(toEmail: string): Promise<void>
   });
 }
 
-// Forwards a contact form submission to YOUR OWN inbox (EMAIL_USER) - not to the customer. This is the actual "notification" half of contact-form handling: you finding out someone reached out, not the customer receiving anything at this stage.
 export async function sendContactNotification(input: {
   name: string;
   email: string;
