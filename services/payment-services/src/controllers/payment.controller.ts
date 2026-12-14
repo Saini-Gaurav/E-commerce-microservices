@@ -10,7 +10,6 @@ export async function initiatePaymentHandler(req: Request, res: Response): Promi
       return;
     }
 
-    // Notice what's NOT here: no `amount` read from req.body anywhere in this file. The client physically cannot supply a price for this endpoint to use - that's the fix, enforced by the shape of the code itself, not just a validation check that could be forgotten or bypassed.
     const payment = await paymentService.initiatePayment(req.user!.userId, orderId);
     res.status(201).json({ payment });
   } catch (err) {
