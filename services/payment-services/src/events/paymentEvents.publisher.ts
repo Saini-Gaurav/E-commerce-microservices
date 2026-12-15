@@ -9,12 +9,7 @@ export async function connectPaymentEventsProducer(): Promise<void> {
   console.log("payment-service Kafka producer connected");
 }
 
-/**
- * Announces "this order's payment succeeded" - order-service will
- * listen for this and flip the order's status from PENDING to
- * PROCESSING automatically, closing the loop the same way
- * product-service reacts to ORDER_CREATED.
- */
+
 export async function publishPaymentCompleted(
   orderId: string,
   paymentId: string,
