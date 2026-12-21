@@ -54,9 +54,6 @@ function pay() {
     description: "Sandbox payment test",
     order_id: orderId,
     handler: function (response) {
-      // This is exactly what your real frontend would receive and send
-      // to payment-service's /verify endpoint - shown here instead so
-      // you can copy it straight into Postman.
       const out = {
         razorpayOrderId: response.razorpay_order_id,
         razorpayPaymentId: response.razorpay_payment_id,
