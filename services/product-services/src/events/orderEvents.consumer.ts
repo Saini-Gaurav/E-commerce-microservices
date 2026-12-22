@@ -5,7 +5,7 @@ import {
   ProductRow,
 } from "../repositories/product.repository";
 import { publishProductUpserted } from "./productEvents.publisher";
-import { toProductResponse } from "../services/product.service"; // see note below on exporting this
+import { toProductResponse } from "../services/product.service"; 
 import { recordPurchase } from "../repositories/productPurchase.repository";
 
 const kafka = new Kafka({

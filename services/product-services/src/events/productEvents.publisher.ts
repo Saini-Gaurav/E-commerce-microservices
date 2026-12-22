@@ -11,11 +11,11 @@ export async function connectProducer(): Promise<void> {
 }
 
 export async function publishProductUpserted(product: ProductResponse): Promise<void> {
-  if (!isConnected) return; // don't crash a request if Kafka happens to be down
+  if (!isConnected) return; 
   await producer.send({
     topic: PRODUCT_EVENTS_TOPIC,
     messages: [{
-      key: product.id, // same key = same partition = guaranteed order for THIS product's events
+      key: product.id, 
       value: JSON.stringify({ eventType: "PRODUCT_UPSERTED", product }),
     }],
   });
