@@ -8,7 +8,7 @@ export interface ProductRow {
   image: string;
   images: string[];
   brand: string;
-  price: string; // pg returns NUMERIC as a string to avoid silent precision loss - see product.service.ts for where we convert it
+  price: string; 
   category_id: string;
   count_in_stock: number;
   rating: string;
@@ -36,7 +36,6 @@ export interface ProductListFilters {
   offset: number;
 }
 
-// Builds the WHERE clause and its parameters together, so the clause text and the $N placeholders can never drift out of sync with each other - a common source of bugs when they're built separately.
 function buildWhereClause(filters: Pick<ProductListFilters, "categoryId" | "isFeatured" | "search" | "minPrice" | "maxPrice">) {
   const conditions: string[] = [];
   const values: unknown[] = [];
