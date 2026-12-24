@@ -127,7 +127,6 @@ export async function getProductById(id: string): Promise<ProductResponse> {
 async function assertCategoryExists(categoryId: string): Promise<void> {
   const category = await findCategoryById(categoryId);
   if (!category) {
-    // 400, not 404: the client sent a bad reference in the request body, this isn't "the URL points at a resource that doesn't exist."
     throw new ServiceError(
       "categoryId does not reference an existing category",
       400,
@@ -157,7 +156,7 @@ export async function updateProduct(
   id: string,
   fields: Partial<CreateProductInput>,
 ): Promise<ProductResponse> {
-  await getProductById(id); // 404 if missing
+  await getProductById(id); 
 
   if (fields.categoryId) {
     await assertCategoryExists(fields.categoryId);
@@ -166,7 +165,6 @@ export async function updateProduct(
     throw new ServiceError("price cannot be negative", 400);
   }
 
-  // Repository update fn takes snake_case DB column keys; translate here at the service boundary so the repository stays a dumb mirror of the table, and callers of THIS function keep using camelCase.
   const dbFields: Record<string, unknown> = {};
   if (fields.name !== undefined) dbFields.name = fields.name;
   if (fields.description !== undefined)

@@ -38,7 +38,7 @@ export async function updateCategory(
   id: string,
   fields: Partial<{ name: string; icon: string; color: string }>
 ): Promise<CategoryRow> {
-  await getCategoryById(id); // throws 404 if missing, before we bother checking anything else
+  await getCategoryById(id); 
 
   if (fields.name) {
     const clash = await findCategoryByName(fields.name);
